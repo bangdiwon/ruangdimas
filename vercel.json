@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/blog/:slug", "destination": "/api/seo?slug=:slug" },
+    { "source": "/blog", "destination": "/api/seo?page=blog" },
+    { "source": "/tentang", "destination": "/api/seo?page=tentang" },
+    { "source": "/kontak", "destination": "/api/seo?page=kontak" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

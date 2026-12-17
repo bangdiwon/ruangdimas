@@ -2,15 +2,31 @@ import { useState, useEffect } from 'react'
 import { fmt, wr, EMAIL, WA_SHOW, PORTFOLIO, waLink } from '../lib'
 import { Rich, headings } from '../render.jsx'
 import { Icon } from '../icons.jsx'
+import { nav } from '../router'
 
-export function useHead(t, d, ld) {
+const meta = (attr, key, val) => {
+  let m = document.head.querySelector(`meta[${attr}="${key}"]`)
+  if (!val) { m && m.remove(); return }
+  if (!m) { m = document.createElement('meta'); m.setAttribute(attr, key); document.head.appendChild(m) }
+  m.setAttribute('content', val)
+}
+export function useHead(t, d, ld, o = {}) {
   useEffect(() => {
+    const url = location.origin + location.pathname
     document.title = t
-    document.querySelector('meta[name=description]')?.setAttribute('content', d || '')
+    meta('name', 'description', d || '')
+    meta('name', 'robots', o.noindex ? 'noindex,nofollow' : 'index,follow')
+    meta('property', 'og:title', t); meta('property', 'og:description', d || '')
+    meta('property', 'og:url', url); meta('property', 'og:type', o.type || 'website')
+    meta('property', 'og:site_name', 'RuangDimas'); meta('property', 'og:image', o.img || '')
+    meta('name', 'twitter:card', o.img ? 'summary_large_image' : 'summary')
+    let c = document.head.querySelector('link[rel=canonical]')
+    if (!c) { c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c) }
+    c.href = url
     let s = document.getElementById('ld')
     if (!s) { s = document.createElement('script'); s.id = 'ld'; s.type = 'application/ld+json'; document.head.appendChild(s) }
     s.textContent = ld ? JSON.stringify(ld) : ''
-  }, [t, d])
+  }, [t, d, o.img])
 }
 export const Av = ({ w }) => <span className="av">{w.name[0]}</span>
 export const Rank = ({ n }) => <span className="lv">{n >= 5 ? 'MASTER' : n >= 3 ? 'PRO' : n >= 1 ? 'ROOKIE' : 'NEW'}</span>
@@ -37,7 +53,7 @@ function Chips({ cats, sel, set }) {
 function PostCard({ p, d }) {
   const w = wr(d.writers, p.author)
   return (
-    <a className="card h pc" href={'#artikel-' + p.id}>
+    <a className="card h pc" href={'/blog/' + (p.slug || p.id)}>
       <div className="thumb" style={p.img ? { backgroundImage: `url(${p.img})` } : {}} />
       <div className="pcb">
         <div><span className="cat">{p.cat || 'Umum'}</span><span className="mu mono" style={{ fontSize: 12 }}>{fmt(p.date)}</span></div>
@@ -51,16 +67,19 @@ function PostCard({ p, d }) {
 
 export function Post({ p, d, back }) {
   const w = wr(d.writers, p.author), hs = headings(p.content)
-  useHead(p.seoTitle || p.title, p.meta, {
-    '@context': 'https://schema.org', '@type': 'Article', headline: p.title, articleSection: p.cat,
-    datePublished: p.date, author: { '@type': 'Person', name: w.name },
-  })
+  const desc = p.meta || p.content.replace(/[#*>\[\]()-]/g, '').replace(/\s+/g, ' ').slice(0, 155)
+  const img = p.img && !p.img.startsWith('data:') ? p.img : ''
+  useHead(p.seoTitle || p.title, desc, {
+    '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: desc, articleSection: p.cat,
+    datePublished: p.date, dateModified: p.date, author: { '@type': 'Person', name: w.name },
+    publisher: { '@type': 'Organization', name: 'RuangDimas' }, mainEntityOfPage: location.origin + location.pathname, ...(img && { image: img }),
+  }, { type: 'article', img })
   const go = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   return (
     <div className="wrap">
       <div className="pg">
         <article className="art">
-          <a href="#blog" className="mono" onClick={e => { e.preventDefault(); back() }}>← kembali</a>
+          <a href="/blog" className="mono" onClick={e => { e.preventDefault(); back() }}>← kembali</a>
           <div style={{ marginTop: 14 }}><span className="cat">{p.cat || 'Umum'}</span></div>
           <h1 style={{ fontSize: 'clamp(30px,4vw,48px)' }}>{p.title}</h1>
           <div className="au"><Av w={w} />{w.name} · {w.role} · {fmt(p.date)}</div>
@@ -89,8 +108,8 @@ export function Home({ d }) {
         <h1>Kumpulkan ide, tulis, dan bagikan <em>teknologi</em> yang menarik.</h1>
         <p className="mu" style={{ fontSize: 18, maxWidth: 620 }}>RuangDimas adalah tempat saya menyimpan ide, catatan, dan artikel seputar teknologi, AI, dan pengembangan web.</p>
         <div className="btns" style={{ marginTop: 18 }}>
-          <button className="btn" onClick={() => (location.hash = 'blog')}>Baca Artikel →</button>
-          <button className="btn s" onClick={() => (location.hash = 'tentang')}>Tentang Portal</button>
+          <button className="btn" onClick={() => nav('/blog')}>Baca Artikel →</button>
+          <button className="btn s" onClick={() => nav('/tentang')}>Tentang Portal</button>
         </div>
       </div><div className="orb"><i /><i /><i /><span /></div></div>
       <div className="stats">

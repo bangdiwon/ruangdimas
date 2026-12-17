@@ -25,7 +25,7 @@ function Login({ msg }) {
         <label>SANDI</label><input type="password" value={p} onChange={x => setP(x.target.value)} onKeyDown={x => x.key === 'Enter' && go()} />
         {er && <p className="err">{er}</p>}<br />
         <button className="btn" style={{ width: '100%' }} disabled={busy} onClick={go}>{busy ? 'Memeriksa…' : 'Masuk'}</button><br /><br />
-        <a href="#beranda" style={{ fontSize: 13 }}>← ke situs</a>
+        <a href="/" style={{ fontSize: 13 }}>← ke situs</a>
       </div>
     </div>
   )
@@ -36,7 +36,7 @@ export default function Admin() {
   const [isAdmin, setIsAdmin] = useState(false)
   const [d, setD] = useState({ posts: [], writers: [] })
   const [v, setV] = useState('dash'), [ed, setEd] = useState(null), [nw, setNw] = useState(''), [fc, setFc] = useState('')
-  useHead('Admin — RuangDimas', 'Area admin')
+  useHead('Admin — RuangDimas', 'Area admin', null, { noindex: true })
 
   useEffect(() => onAuthStateChanged(auth, async u => {
     setUser(u)
@@ -63,7 +63,8 @@ export default function Admin() {
     const ps = d.posts.filter(p => p.author === w.id), pb = ps.filter(p => p.status === 'publish')
     return { n: pb.length, tot: ps.length, avg: ps.length ? Math.round(ps.reduce((a, p) => a + analyze(p).s, 0) / ps.length) : 0, wc: ps.reduce((a, p) => a + words(p.content || ''), 0) }
   }
-  const save = async p => { await setDoc(doc(db, 'posts', p.id), p); await load(); setEd(null); setV('posts') }
+  const uniq = (s, id) => { const b = s || 'artikel'; let c = b, i = 2; while (d.posts.some(x => x.id !== id && x.slug === c)) c = b + '-' + i++; return c }
+  const save = async p => { await setDoc(doc(db, 'posts', p.id), { ...p, slug: uniq(p.slug, p.id) }); await load(); setEd(null); setV('posts') }
   const del = async p => { if (confirm(`Hapus "${p.title || 'tanpa judul'}"?`)) { await deleteDoc(doc(db, 'posts', p.id)); load() } }
   const addWriter = async () => { if (!nw.trim()) return; await addDoc(collection(db, 'writers'), { name: nw.trim(), role: 'Kontributor' }); setNw(''); load() }
   const nav = (k, i, l) => <a className={v === k && !ed ? 'on' : ''} onClick={() => { setV(k); setEd(null) }}><span className="ic"><Icon n={i} /></span><span>{l}</span></a>
@@ -75,7 +76,7 @@ export default function Admin() {
         {nav('dash', 'grid', 'Dasbor')}{nav('posts', 'pen', 'Tulisan')}
         <a onClick={() => setEd(blank())}><span className="ic"><Icon n="plus" /></span><span>Baru</span></a>
         {nav('writers', 'users', 'Penulis')}
-        <a href="#beranda"><span className="ic"><Icon n="ext" /></span><span>Situs</span></a>
+        <a href="/"><span className="ic"><Icon n="ext" /></span><span>Situs</span></a>
         <a onClick={() => signOut(auth)}><span className="ic"><Icon n="power" /></span><span>Keluar</span></a>
       </div>
       <div className="main">

@@ -79,7 +79,7 @@ export default function Editor({ post, d, onSave }) {
             <label>SLUG</label><input value={p.slug} onChange={e => set('slug', slugify(e.target.value))} />
             <label>META DESCRIPTION</label><textarea rows="3" value={p.meta} onChange={e => set('meta', e.target.value)} />
             <label>PRATINJAU GOOGLE</label>
-            <div className="snip"><b>{T.slice(0, 60) || 'Judul'}</b><u>ruangdimas.id › blog › {p.slug}</u><p>{p.meta.slice(0, 156) || 'Meta description belum diisi.'}</p></div>
+            <div className="snip"><b>{T.slice(0, 60) || 'Judul'}</b><u>{location.host} › blog › {p.slug}</u><p>{p.meta.slice(0, 156) || 'Meta description belum diisi.'}</p></div>
           </div>
         </div>
         <div style={{ minWidth: 0 }}>

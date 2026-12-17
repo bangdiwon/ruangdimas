@@ -44,3 +44,11 @@ tetapi untuk indeks Google yang optimal sebaiknya nanti migrasi ke Next.js (SSR)
 - Kontak: email dan WhatsApp (tautan wa.me langsung membuka WhatsApp).
 - Layout desktop lebih lebar; tampilan mobile punya navigasi tab bawah dan kartu artikel berbentuk daftar.
 - Artikel lama tanpa kategori otomatis tampil sebagai "Umum"; buka lalu simpan ulang untuk memberi kategori.
+
+## v5: SEO & Google Search Console
+- Alamat asli per artikel: `/blog/judul-artikel` (slug dari editor, otomatis dibuat unik). Halaman: `/`, `/blog`, `/tentang`, `/kontak`, admin di `/admin`.
+- `api/seo.js` menyuntikkan judul, meta description, canonical, Open Graph, JSON-LD, dan isi artikel ke HTML (dibaca Google tanpa JavaScript).
+- `api/sitemap.js` -> `/sitemap.xml` otomatis berisi semua artikel terbit. `public/robots.txt` memblokir `/admin`.
+- Jika memakai domain sendiri: ubah baris Sitemap di `public/robots.txt`, dan (opsional) tambah variabel `SITE_URL=https://domainanda.com` di Vercel.
+- Verifikasi Search Console: buka `index.html`, hapus tanda komentar pada meta `google-site-verification` dan ganti kodenya.
+- Fungsi `api/*` hanya berjalan di Vercel (bukan di `npm run dev`).
