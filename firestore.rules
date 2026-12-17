@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function isAdmin() {
+      return request.auth != null &&
+        exists(/databases/$(db)/documents/admins/$(request.auth.uid));
+    }
+    match /posts/{id} {
+      allow read: if resource.data.status == 'publish' || isAdmin();
+      allow write: if isAdmin();
+    }
+    match /writers/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /admins/{id} {
+      allow read: if request.auth != null && request.auth.uid == id;
+      allow write: if false;
+    }
+  }
+}
