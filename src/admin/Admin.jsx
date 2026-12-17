@@ -6,6 +6,7 @@ import { analyze, sc, words, wr, catList, DEFAULT_CATS } from '../lib'
 import { useHead, Av, Rank } from '../pages/Public.jsx'
 import Editor from './Editor.jsx'
 import Dashboard from './Dashboard.jsx'
+import { Icon } from '../icons.jsx'
 
 function Login({ msg }) {
   const [e, setE] = useState(''), [p, setP] = useState(''), [er, setEr] = useState(msg || ''), [busy, setBusy] = useState(false)
@@ -65,17 +66,17 @@ export default function Admin() {
   const save = async p => { await setDoc(doc(db, 'posts', p.id), p); await load(); setEd(null); setV('posts') }
   const del = async p => { if (confirm(`Hapus "${p.title || 'tanpa judul'}"?`)) { await deleteDoc(doc(db, 'posts', p.id)); load() } }
   const addWriter = async () => { if (!nw.trim()) return; await addDoc(collection(db, 'writers'), { name: nw.trim(), role: 'Kontributor' }); setNw(''); load() }
-  const nav = (k, i, l) => <a className={v === k && !ed ? 'on' : ''} onClick={() => { setV(k); setEd(null) }}><span className="ic">{i}</span><span>{l}</span></a>
+  const nav = (k, i, l) => <a className={v === k && !ed ? 'on' : ''} onClick={() => { setV(k); setEd(null) }}><span className="ic"><Icon n={i} /></span><span>{l}</span></a>
 
   return (
     <div className="adm">
       <div className="side">
         <div className="logo" style={{ padding: '6px 12px 16px' }}>Ruang<b>Dimas</b> <span className="lv">ADMIN</span></div>
-        {nav('dash', '◈', 'Dasbor')}{nav('posts', '✎', 'Tulisan')}
-        <a onClick={() => setEd(blank())}><span className="ic">＋</span><span>Baru</span></a>
-        {nav('writers', '☻', 'Penulis')}
-        <a href="#beranda"><span className="ic">↗</span><span>Situs</span></a>
-        <a onClick={() => signOut(auth)}><span className="ic">⏻</span><span>Keluar</span></a>
+        {nav('dash', 'grid', 'Dasbor')}{nav('posts', 'pen', 'Tulisan')}
+        <a onClick={() => setEd(blank())}><span className="ic"><Icon n="plus" /></span><span>Baru</span></a>
+        {nav('writers', 'users', 'Penulis')}
+        <a href="#beranda"><span className="ic"><Icon n="ext" /></span><span>Situs</span></a>
+        <a onClick={() => signOut(auth)}><span className="ic"><Icon n="power" /></span><span>Keluar</span></a>
       </div>
       <div className="main">
         {ed ? <Editor key={ed.id} post={ed} d={d} onSave={save} /> :

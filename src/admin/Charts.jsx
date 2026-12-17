@@ -1,7 +1,7 @@
 export const PAL = ['#22d3ee', '#0ea5e9', '#34d399', '#fbbf24', '#a78bfa', '#f472b6', '#f87171']
 
 export function Area({ data }) {
-  const W = 560, H = 190, px = 30, py = 18, max = Math.max(2, ...data.map(d => d.v))
+  const W = 560, H = 190, px = 30, py = 30, max = Math.max(2, ...data.map(d => d.v))
   const step = (W - px * 2) / (data.length - 1 || 1)
   const pts = data.map((d, i) => [px + i * step, H - py - (d.v / max) * (H - py * 2)])
   const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ')

@@ -124,3 +124,12 @@ footer a{color:var(--c)}
   .ed{grid-template-columns:1fr}
   .tbar button{flex:1}
 }
+
+/* ikon monokrom mengikuti warna tema */
+.ico{display:inline-block;vertical-align:-.2em;flex:none}
+.pbi,.ci{color:var(--c)}.ci{margin-bottom:6px}
+.pbi{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:rgba(34,211,238,.12)}
+.kpi i{color:var(--c)}
+.wa{background:linear-gradient(135deg,var(--p),var(--c));color:#021625;box-shadow:0 6px 22px rgba(34,211,238,.4)}
+.tabbar a span{display:grid;place-items:center}
+.side .ic{display:grid;place-items:center}

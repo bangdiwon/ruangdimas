@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { analyze, sc, words, slugify, uploadImage, wr, catList } from '../lib'
 import { Av } from '../pages/Public.jsx'
+import { Icon } from '../icons.jsx'
 import { Rich, headings } from '../render.jsx'
 
 export default function Editor({ post, d, onSave }) {
@@ -28,7 +29,7 @@ export default function Editor({ post, d, onSave }) {
     return { v: v.slice(0, ls) + seg + v.slice(le), s: ls, e: ls + seg.length }
   })
   const tools = [['H2', () => line('## '), 'Heading 2 (subjudul utama)'], ['H3', () => line('### '), 'Heading 3'], ['H4', () => line('#### '), 'Heading 4'], ['¶', () => line(''), 'Paragraf biasa'],
-    ['B', () => wrap('**', '**', 'tebal'), 'Tebal'], ['I', () => wrap('*', '*', 'miring'), 'Miring'], ['•', () => line('- '), 'Daftar'], ['❝', () => line('> '), 'Kutipan'], ['🔗', () => wrap('[', '](https://)', 'teks tautan'), 'Tautan']]
+    ['B', () => wrap('**', '**', 'tebal'), 'Tebal'], ['I', () => wrap('*', '*', 'miring'), 'Miring'], ['•', () => line('- '), 'Daftar'], ['“”', () => line('> '), 'Kutipan'], ['Link', () => wrap('[', '](https://)', 'teks tautan'), 'Tautan']]
 
   const onFile = async e => {
     const f = e.target.files[0]; if (!f) return
@@ -58,8 +59,8 @@ export default function Editor({ post, d, onSave }) {
           <input placeholder="Judul artikel…" value={p.title} style={{ fontSize: 22, fontWeight: 700 }}
             onChange={e => { set('title', e.target.value); if (isNew) set('slug', slugify(e.target.value)) }} />
           <div className="seg" style={{ marginTop: 14 }}>
-            <button className={tab === 'tulis' ? 'on' : ''} onClick={() => setTab('tulis')}>✎ Tulis</button>
-            <button className={tab === 'lihat' ? 'on' : ''} onClick={() => setTab('lihat')}>👁 Pratinjau</button>
+            <button className={tab === 'tulis' ? 'on' : ''} onClick={() => setTab('tulis')}><Icon n="pen" size={15} /> Tulis</button>
+            <button className={tab === 'lihat' ? 'on' : ''} onClick={() => setTab('lihat')}><Icon n="eye" size={15} /> Pratinjau</button>
           </div>
           {tab === 'tulis' ? <>
             <div className="tbar" role="toolbar" aria-label="Format teks">

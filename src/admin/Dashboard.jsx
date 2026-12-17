@@ -1,4 +1,5 @@
 import { analyze, wr, catList, fmt } from '../lib'
+import { Icon } from '../icons.jsx'
 import { Area, Donut, HBars, Stack } from './Charts.jsx'
 
 const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
@@ -16,13 +17,13 @@ export default function Dashboard({ d, edit }) {
   if (d.posts.some(p => !p.cat)) cats.push({ l: 'Umum', v: d.posts.filter(p => !p.cat).length })
   const good = scores.filter(s => s >= 75).length, mid = scores.filter(s => s >= 45 && s < 75).length, low = scores.filter(s => s < 45).length
   const writers = d.writers.map(w => ({ l: w.name, v: d.posts.filter(p => p.author === w.id).length })).sort((a, b) => b.v - a.v)
-  const kpi = [['📰', 'Terbit', pub.length], ['📝', 'Draf', draft], ['🏷️', 'Kategori', cats.length], ['🎯', 'Rata² SEO', avg]]
+  const kpi = [['news', 'Terbit', pub.length], ['pen', 'Draf', draft], ['tag', 'Kategori', cats.length], ['target', 'Rata² SEO', avg]]
 
   return (
     <div>
       <h2>Dasbor</h2>
       <div className="dg">
-        {kpi.map(([i, l, v]) => <div className="card kpi s3" key={l}><i>{i}</i><div><div className="mu mono" style={{ fontSize: 12 }}>{l}</div><b>{v}</b></div></div>)}
+        {kpi.map(([i, l, v]) => <div className="card kpi s3" key={l}><i><Icon n={i} size={22} /></i><div><div className="mu mono" style={{ fontSize: 12 }}>{l}</div><b>{v}</b></div></div>)}
         <div className="card s8"><b>Artikel per bulan</b><div className="mu" style={{ fontSize: 12, marginBottom: 6 }}>6 bulan terakhir</div><Area data={months} /></div>
         <div className="card s4"><b>Artikel per kategori</b><div style={{ marginTop: 10 }}><Donut data={cats} label="artikel" /></div></div>
         <div className="card s4"><b>Kesehatan SEO</b><div className="mu" style={{ fontSize: 12, margin: '2px 0 14px' }}>Sebaran skor semua artikel</div>
