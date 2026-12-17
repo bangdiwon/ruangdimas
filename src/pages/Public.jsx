@@ -37,7 +37,7 @@ function Chips({ cats, sel, set }) {
 function PostCard({ p, d }) {
   const w = wr(d.writers, p.author)
   return (
-    <a className="card h pc" href={'#artikel-' + p.id} style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
+    <a className="card h pc" href={'#artikel-' + p.id}>
       <div className="thumb" style={p.img ? { backgroundImage: `url(${p.img})` } : {}} />
       <div className="pcb">
         <div><span className="cat">{p.cat || 'Umum'}</span><span className="mu mono" style={{ fontSize: 12 }}>{fmt(p.date)}</span></div>
@@ -65,6 +65,7 @@ export function Post({ p, d, back }) {
           <h1 style={{ fontSize: 'clamp(30px,4vw,48px)' }}>{p.title}</h1>
           <div className="au"><Av w={w} />{w.name} · {w.role} · {fmt(p.date)}</div>
           {p.img && <div className="cov" role="img" aria-label={p.imgAlt} style={{ backgroundImage: `url(${p.img})` }} />}
+          {hs.length > 0 && <details className="card toc toc-m"><summary>Daftar Isi</summary>{hs.map((h, i) => <a key={i} className={'l' + h.level} onClick={() => go(h.id)}>{h.text}</a>)}</details>}
           <Rich text={p.content} />
         </article>
         <aside className="side2">
@@ -87,8 +88,10 @@ export function Home({ d }) {
         <span className="tag mono">● PORTAL IDE & TEKNOLOGI</span>
         <h1>Kumpulkan ide, tulis, dan bagikan <em>teknologi</em> yang menarik.</h1>
         <p className="mu" style={{ fontSize: 18, maxWidth: 620 }}>RuangDimas adalah tempat saya menyimpan ide, catatan, dan artikel seputar teknologi, AI, dan pengembangan web.</p>
-        <button className="btn" onClick={() => (location.hash = 'blog')}>Baca Artikel →</button>{' '}
-        <button className="btn s" onClick={() => (location.hash = 'tentang')}>Tentang Portal</button>
+        <div className="btns" style={{ marginTop: 18 }}>
+          <button className="btn" onClick={() => (location.hash = 'blog')}>Baca Artikel →</button>
+          <button className="btn s" onClick={() => (location.hash = 'tentang')}>Tentang Portal</button>
+        </div>
       </div><div className="orb"><i /><i /><i /><span /></div></div>
       <div className="stats">
         {[['Artikel', d.posts.length], ['Kategori', cats.length], ['Penulis', d.writers.length]].map(([a, b]) =>
@@ -146,9 +149,11 @@ export function Contact() {
       <h2 className="sec">Kirim Pesan Cepat</h2>
       <div className="card" style={{ maxWidth: 720 }}>
         <label>NAMA</label><input value={f.n} onChange={e => setF({ ...f, n: e.target.value })} />
-        <label>PESAN</label><textarea rows="5" value={f.m} onChange={e => setF({ ...f, m: e.target.value })} /><br /><br />
-        <a className="btn" style={{ textDecoration: 'none', display: 'inline-block' }} href={waLink(msg)} target="_blank" rel="noopener noreferrer">Kirim via WhatsApp</a>{' '}
-        <a className="btn s" style={{ textDecoration: 'none', display: 'inline-block' }} href={`mailto:${EMAIL}?subject=${encodeURIComponent('Pesan dari ' + f.n)}&body=${encodeURIComponent(f.m)}`}>Kirim via Email</a>
+        <label>PESAN</label><textarea rows="5" value={f.m} onChange={e => setF({ ...f, m: e.target.value })} />
+        <div className="btns stack" style={{ marginTop: 18 }}>
+          <a className="btn" href={waLink(msg)} target="_blank" rel="noopener noreferrer">Kirim via WhatsApp</a>
+          <a className="btn s" href={`mailto:${EMAIL}?subject=${encodeURIComponent('Pesan dari ' + f.n)}&body=${encodeURIComponent(f.m)}`}>Kirim via Email</a>
+        </div>
       </div>
     </div>
   )

@@ -72,7 +72,7 @@ export default function App() {
         <div>© {new Date().getFullYear()} RuangDimas · Portal ide & teknologi</div>
         <div style={{ marginTop: 6 }}><a href={`mailto:${EMAIL}`}>{EMAIL}</a> · <a href={waLink()} target="_blank" rel="noopener noreferrer">WhatsApp {WA_SHOW}</a></div>
       </div></footer>
-      <a className="wa" href={waLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp"><Icon n="chat" size={24} /></a>
+      {r !== 'kontak' && <a className={'wa' + (pid ? ' nom' : '')} href={waLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp"><Icon n="chat" size={24} /></a>}
       <div className="tabbar">{TABS.map(([k, i, l]) => <a key={k} href={'#' + k} className={cur === k ? 'on' : ''}><span><Icon n={i} size={20} /></span>{l}</a>)}</div>
     </div>
   )
